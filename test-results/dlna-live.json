@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-17T16:58:55.737Z",
+  "pass": true,
+  "ffmpeg": {
+    "ok": true,
+    "path": "G:\\code\\tv-control\\tools\\ffmpeg\\ffmpeg.exe",
+    "source": "tools/ffmpeg"
+  },
+  "device": {
+    "name": "FF 65S535D-676D(192.168.1.9)",
+    "address": "192.168.1.9",
+    "brand": "Microsoft Corporation",
+    "model": "Windows Media Player",
+    "dlnaLiveDesktop": true
+  },
+  "start": {
+    "ok": true,
+    "message": "已把桌面推到「FF 65S535D-676D(192.168.1.9)」。这是 DLNA 推流，不是原生镜像，延迟通常比浏览器 WebRTC 更高。",
+    "status": {
+      "active": true,
+      "phase": "pushing",
+      "message": "已把桌面推到「FF 65S535D-676D(192.168.1.9)」。这是 DLNA 推流，不是原生镜像，延迟通常比浏览器 WebRTC 更高。",
+      "streamUrl": "http://192.168.1.10:39281/live/84290bfd63122308abcf4f760457b127/stream.ts",
+      "viewers": 0,
+      "bytesPushed": 264140,
+      "deviceName": "FF 65S535D-676D(192.168.1.9)",
+      "mime": "video/mpeg",
+      "encoder": "libx264",
+      "capture": "gdigrab",
+      "startedAt": 1797526736428
+    }
+  },
+  "status": {
+    "active": true,
+    "phase": "pushing",
+    "message": "已把桌面推到「FF 65S535D-676D(192.168.1.9)」。这是 DLNA 推流，不是原生镜像，延迟通常比浏览器 WebRTC 更高。",
+    "streamUrl": "http://192.168.1.10:39281/live/84290bfd63122308abcf4f760457b127/stream.ts",
+    "viewers": 1,
+    "bytesPushed": 1831308,
+    "deviceName": "FF 65S535D-676D(192.168.1.9)",
+    "mime": "video/mpeg",
+    "encoder": "libx264",
+    "capture": "gdigrab",
+    "startedAt": 1797526736428
+  },
+  "transport": "PLAYING",
+  "message": "已向 FF 65S535D-676D(192.168.1.9) 推流 1831308 字节，电视传输状态：PLAYING"
+}

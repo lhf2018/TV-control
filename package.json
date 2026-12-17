@@ -1,0 +1,85 @@
+{
+  "name": "tv-control",
+  "productName": "电视投屏",
+  "version": "1.0.0",
+  "private": true,
+  "description": "局域网智能电视投屏与遥控",
+  "author": "tv-control",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "dist": "node scripts/build.mjs && electron-builder --win portable",
+    "test:unit": "node scripts/unit.mjs",
+    "test:e2e": "node scripts/dev.mjs --self-test",
+    "test:dlna-live": "node scripts/dev.mjs --dlna-live-test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "androidtv-remote": "^1.0.10",
+    "castv2-client": "^1.2.0",
+    "fast-xml-parser": "^4.5.1",
+    "multicast-dns": "^7.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.local.tvcontrol",
+    "productName": "电视投屏",
+    "directories": {
+      "output": "release"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "tools/ffmpeg/ffmpeg.exe",
+        "to": "ffmpeg/ffmpeg.exe"
+      }
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/castv2/**",
+      "**/node_modules/castv2-client/**",
+      "**/node_modules/androidtv-remote/**",
+      "**/node_modules/protobufjs/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "电视投屏-便携版.exe"
+    }
+  }
+}

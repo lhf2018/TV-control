@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-electron/
+release/
+tools/ffmpeg/
+*.log
+.DS_Store
+*.gz

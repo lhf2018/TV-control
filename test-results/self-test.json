@@ -1,0 +1,116 @@
+{
+  "time": "2026-12-17T16:43:23.405Z",
+  "pass": true,
+  "phase": "live",
+  "message": "正在投屏",
+  "capturePath": "getDisplayMedia + WASAPI loopback",
+  "audioError": null,
+  "metrics": {
+    "framesEncoded": 269,
+    "framesDecoded": 244,
+    "bytesSent": 157997,
+    "bytesReceived": 145852,
+    "rttSeconds": 0,
+    "packetsLost": 0,
+    "fractionLost": 0,
+    "actualFps": 30,
+    "actualBitrate": 105974.02597402598,
+    "audioBitrate": 12788.49035867243,
+    "frameWidth": 960,
+    "frameHeight": 540,
+    "capturedWidth": 1280,
+    "capturedHeight": 720,
+    "encoder": "OpenH264",
+    "codec": "video/H264",
+    "qualityLimitation": "bandwidth",
+    "candidateType": "host",
+    "framesDropped": 0,
+    "processCpu": 1.0777115113735127,
+    "processMemoryMB": 282.18359375
+  },
+  "notes": [],
+  "deviceCount": 2,
+  "devices": [
+    {
+      "name": "客厅的芒果TV",
+      "brand": "MGTV",
+      "model": "MgtvTVAPP",
+      "address": "192.168.1.9",
+      "online": true,
+      "screenMirrorNative": false,
+      "dlnaMedia": true,
+      "googleCastMedia": false,
+      "remoteProtocol": "dlna"
+    },
+    {
+      "name": "未命名设备（192.168.1.2）",
+      "brand": "未识别品牌",
+      "model": "未报告型号",
+      "address": "192.168.1.2",
+      "online": true,
+      "screenMirrorNative": false,
+      "dlnaMedia": false,
+      "googleCastMedia": false,
+      "remoteProtocol": null
+    }
+  ],
+  "encoderBefore": {
+    "ok": false,
+    "text": "Command failed: nvidia-smi -q -d ENCODER"
+  },
+  "encoderAfter": {
+    "ok": false,
+    "text": "Command failed: nvidia-smi -q -d ENCODER"
+  },
+  "os": "Microsoft Windows 11 专业版",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "memoryGB": 15.9,
+  "gpu": [
+    {
+      "name": "NVIDIA GeForce RTX 3080",
+      "driver": "32.0.15.9649"
+    }
+  ],
+  "displays": [
+    {
+      "id": "577317706",
+      "width": 3840,
+      "height": 2160,
+      "scaleFactor": 2.5,
+      "refreshRate": 60,
+      "internal": false,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 864
+      }
+    }
+  ],
+  "preferredLan": {
+    "name": "以太网",
+    "address": "192.168.1.10"
+  },
+  "miracast": {
+    "supported": null,
+    "detail": "没有拿到无线网卡信息，不能把 Miracast 标成可用。这台电脑当前通过以太网联网，无线显示需要 Wi-Fi Direct。"
+  },
+  "ffmpeg": {
+    "installed": false,
+    "encoders": [],
+    "detail": "系统里没有 ffmpeg。实时画面由 Chromium WebRTC 编码，不依赖 ffmpeg。"
+  },
+  "hardwareEncode": {
+    "nvencPresent": true,
+    "nvencDetail": "nvidia-smi 可以读取编码器统计：NVIDIA GeForce RTX 3080, 596.49, 0, 0 %。这只说明驱动暴露了 NVENC 统计，不代表当前投屏已经在用它。",
+    "qsvLikely": false,
+    "amfLikely": false,
+    "note": "实际编码器以投屏统计里的“编码实现”为准。统计里没有该字段时会显示未测量。"
+  },
+  "versions": {
+    "app": "1.0.0",
+    "electron": "33.4.11",
+    "chrome": "130.0.6723.191",
+    "node": "20.18.3"
+  }
+}
