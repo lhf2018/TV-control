@@ -22,7 +22,7 @@ interface AppContextValue {
   playlist: MediaItem[];
   setPlaylist: (items: MediaItem[]) => void;
   remote: RemoteEvent;
-  setRemote: (event: RemoteEvent) => void;
+  setRemote: (event: RemoteEvent | ((current: RemoteEvent) => RemoteEvent)) => void;
   dlnaLiveActive: boolean;
 }
 

@@ -14,6 +14,7 @@ interface DlnaLiveStatus {
   deviceName?: string;
   bytesPushed?: number;
   viewers?: number;
+  audioPath?: string;
 }
 
 export function MirrorPage() {
@@ -178,7 +179,7 @@ export function MirrorPage() {
               <input type="checkbox" checked={audio} onChange={(event) => setAudio(event.target.checked)} />
               <span>传输系统声音</span>
             </label>
-            <p className="muted">浏览器投屏可采系统声音。DLNA 直投当前推的是兼容用静音音轨，电视才能稳定打开视频流；系统声同步还在完善。</p>
+            <p className="muted">浏览器投屏与 DLNA 直投都会尽量采集系统声音（Virtual audio desktop）。投屏后可用遥控器页的音量±立刻调节电脑音量。</p>
             {refreshRate === null ? <p className="muted">没有测到这块屏幕的刷新率，60 帧是否划算要看下面的统计帧率。</p> : null}
           </div>
         </div>
@@ -208,6 +209,7 @@ export function MirrorPage() {
           DLNA 直投：{dlna.message || '进行中'}
           {dlna.encoder ? ` · 编码 ${dlna.encoder}` : ''}
           {dlna.capture ? ` · 采集 ${dlna.capture}` : ''}
+          {dlna.audioPath ? ` · 声音 ${dlna.audioPath === 'anullsrc' ? '无（静音轨）' : dlna.audioPath}` : ''}
           {typeof dlna.bytesPushed === 'number' ? ` · 已推 ${(dlna.bytesPushed / 1024 / 1024).toFixed(1)} MB` : ''}
           {typeof dlna.viewers === 'number' ? ` · 电视拉取连接 ${dlna.viewers}` : ''}
         </div>

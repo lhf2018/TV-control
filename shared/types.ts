@@ -148,6 +148,11 @@ export interface RemoteEvent {
   message?: string;
   status?: RemoteStatus;
   apps?: Array<{ id: string; name: string }>;
+  volumeWorks?: boolean;
+  volumeReason?: string;
+  muteWorks?: boolean;
+  muteReason?: string;
+  streamVolume?: number;
 }
 
 export interface MetricNumbers {
@@ -188,4 +193,9 @@ export interface CommandResult {
   message: string;
   status?: RemoteStatus;
   apps?: Array<{ id: string; name: string }>;
+  volumeWorks?: boolean;
+  volumeReason?: string;
+  muteWorks?: boolean;
+  muteReason?: string;
+  streamVolume?: number;
 }

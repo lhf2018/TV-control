@@ -135,6 +135,9 @@ assert.equal(blocked.ok, false);
 if (!blocked.ok) assert.equal(blocked.waitMs, 9_000);
 
 assert.equal(remoteButtonState(dlna!, 'volumeUp', true).enabled, true);
+assert.equal(remoteButtonState(dlna!, 'volumeUp', true, { volumeWorks: false, volumeReason: '音量无效' }).enabled, false);
+assert.equal(remoteButtonState(dlna!, 'mute', true, { volumeWorks: false, muteWorks: true }).enabled, true);
+assert.equal(remoteButtonState(dlna!, 'volumeUp', true, { volumeWorks: false, streamVolumeEnabled: true }).enabled, true);
 assert.equal(remoteButtonState(dlna!, 'up', true).enabled, false);
 assert.match(remoteButtonState(dlna!, 'up', true).reason, /方向键/);
 assert.equal(remoteButtonState(dlna!, 'hdmi1', true).enabled, false);

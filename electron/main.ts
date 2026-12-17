@@ -59,6 +59,7 @@ function initServices(): void {
   media = new MediaController(discovery, server, (line) => log(line));
   remote = new RemoteManager(discovery, store, (line) => log(line));
   dlnaLive = new DlnaLiveCaster(discovery, server, (line) => log(line));
+  remote.bindLiveCaster(dlnaLive);
   discovery.onChange(() => sendDevices());
   media.onStatus((status) => {
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('media:status', status);

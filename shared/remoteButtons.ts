@@ -56,7 +56,18 @@ export function remoteButtonLabel(id: RemoteButtonId): string {
   return LABELS[id];
 }
 
-export function remoteButtonState(device: TvDevice | null, id: RemoteButtonId, connected: boolean): ButtonState {
+export function remoteButtonState(
+  device: TvDevice | null,
+  id: RemoteButtonId,
+  connected: boolean,
+  limits?: {
+    volumeWorks?: boolean;
+    volumeReason?: string;
+    muteWorks?: boolean;
+    muteReason?: string;
+    streamVolumeEnabled?: boolean;
+  }
+): ButtonState {
   if (!device) return { enabled: false, reason: '还没有选择电视。' };
   const caps = device.capabilities;
   if (!device.online && id !== 'power') {
@@ -65,16 +76,30 @@ export function remoteButtonState(device: TvDevice | null, id: RemoteButtonId, c
   if (id === 'power') {
     return caps.power ? { enabled: true, reason: caps.powerReason } : { enabled: false, reason: caps.powerReason };
   }
-  if (id === 'volumeUp' || id === 'volumeDown' || id === 'mute') {
-    return caps.volume ? { enabled: true, reason: '' } : { enabled: false, reason: caps.volumeReason };
+  if (id === 'volumeUp' || id === 'volumeDown') {
+    if (limits?.streamVolumeEnabled) return { enabled: true, reason: '调节电脑推流音量。' };
+    if (!caps.volume) return { enabled: false, reason: caps.volumeReason };
+    if (limits?.volumeWorks === false) {
+      return { enabled: false, reason: limits.volumeReason || '探测后确认这台电视的 DLNA 音量不会改扬声器。投屏后可调推流音量。' };
+    }
+    return { enabled: true, reason: '' };
+  }
+  if (id === 'mute') {
+    if (!caps.volume) return { enabled: false, reason: caps.volumeReason };
+    if (limits?.muteWorks === false) {
+      return { enabled: false, reason: limits.muteReason || '探测后确认这台电视的 DLNA 静音无效。' };
+    }
+    return { enabled: true, reason: '' };
   }
   if (id === 'unmute') {
     if (!caps.volume) return { enabled: false, reason: caps.volumeReason };
-    if (caps.muteMode === 'set') return { enabled: true, reason: '' };
+    if (limits?.muteWorks === false) {
+      return { enabled: false, reason: limits.muteReason || '探测后确认这台电视的 DLNA 静音无效。' };
+    }
     if (caps.muteMode === 'toggle') {
       return { enabled: false, reason: '这个协议只有静音切换键，没有单独的取消静音指令。请使用静音键再按一次。' };
     }
-    return { enabled: false, reason: caps.volumeReason };
+    return { enabled: true, reason: '' };
   }
   if (id === 'hdmi1' || id === 'hdmi2' || id === 'hdmi3') {
     return caps.hdmi ? { enabled: true, reason: caps.hdmiReason } : { enabled: false, reason: caps.hdmiReason };
