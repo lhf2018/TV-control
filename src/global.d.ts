@@ -37,6 +37,7 @@ export interface TvControlApi {
   openSimulator(): Promise<{ ok: boolean; message: string; code?: string; pageUrl?: string; wsUrl?: string }>;
   closeSimulator(): Promise<void>;
   pickMedia(): Promise<MediaItem[]>;
+  addDroppedMedia(files: File[]): Promise<{ items: MediaItem[]; errors: string[] }>;
   castMedia(payload: { deviceId: string; transport: 'dlna' | 'cast'; items: MediaItem[] }): Promise<MediaStatus>;
   mediaControl(command: 'play' | 'pause' | 'stop' | 'next' | 'previous' | 'seekForward' | 'seekBack'): Promise<MediaStatus>;
   onMedia(callback: (status: MediaStatus) => void): () => void;

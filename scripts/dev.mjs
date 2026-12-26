@@ -1,8 +1,8 @@
 import { spawn } from 'node:child_process';
-import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { createServer } from 'vite';
 import { generateIcons } from './make-icon.mjs';
 import { ensureFfmpeg } from './ensure-ffmpeg.mjs';
 
@@ -31,58 +31,51 @@ await build({
   sourcemap: true
 });
 
-function waitForPort(port) {
-  return new Promise((resolve, reject) => {
-    const started = Date.now();
-    const tick = () => {
-      const socket = net.connect(port, '127.0.0.1', () => {
-        socket.end();
-        resolve();
-      });
-      socket.on('error', () => {
-        if (Date.now() - started > 30_000) reject(new Error('界面服务启动超时'));
-        else setTimeout(tick, 300);
-      });
-    };
-    tick();
-  });
-}
-
-const viteBin = path.join(root, 'node_modules/vite/bin/vite.js');
-const vite = spawn(process.execPath, [viteBin, '--host', '127.0.0.1', '--port', '5173', '--strictPort'], {
-  cwd: root,
-  stdio: 'inherit'
+const vite = await createServer({
+  root,
+  server: { host: '127.0.0.1', port: 5173, strictPort: false, open: false }
 });
 try {
-  await waitForPort(5173);
+  await vite.listen();
 } catch (error) {
-  vite.kill();
+  await vite.close();
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);
 }
+const address = vite.httpServer.address();
+const devServer = `http://127.0.0.1:${address.port}`;
+console.log(`界面服务已启动：${devServer}`);
 
 const electronExe = path.join(root, 'node_modules/electron/dist/electron.exe');
 const electronArgs = [root];
 if (selfTest) electronArgs.push('--self-test');
 if (dlnaLiveTest) electronArgs.push('--dlna-live-test');
+const electronEnv = {
+  ...process.env,
+  TV_CONTROL_DEV_SERVER: devServer,
+  TV_CONTROL_ROOT: root,
+  TV_CONTROL_SELF_TEST: selfTest ? '1' : '',
+  TV_CONTROL_DLNA_LIVE_TEST: dlnaLiveTest ? '1' : ''
+};
+delete electronEnv.ELECTRON_RUN_AS_NODE;
 const electron = spawn(electronExe, electronArgs, {
   cwd: root,
   stdio: 'inherit',
-  env: {
-    ...process.env,
-    TV_CONTROL_DEV_SERVER: 'http://127.0.0.1:5173',
-    TV_CONTROL_ROOT: root,
-    TV_CONTROL_SELF_TEST: selfTest ? '1' : '',
-    TV_CONTROL_DLNA_LIVE_TEST: dlnaLiveTest ? '1' : ''
-  }
+  env: electronEnv
 });
 
-function shutdown(code) {
-  vite.kill();
+let stopping = false;
+async function shutdown(code) {
+  if (stopping) return;
+  stopping = true;
+  if (electron.exitCode === null && !electron.killed) electron.kill();
+  await vite.close();
   process.exit(code ?? 1);
 }
 electron.on('exit', shutdown);
-vite.on('exit', (code) => {
-  if (!electron.killed) electron.kill();
-  shutdown(code);
+electron.on('error', (error) => {
+  console.error(`程序启动失败：${error.message}`);
+  void shutdown(1);
 });
+process.on('SIGINT', () => void shutdown(0));
+process.on('SIGTERM', () => void shutdown(0));

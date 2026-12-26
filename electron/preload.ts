@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer } from 'electron';
+import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import type { MediaItem, RemoteEvent, SystemCapabilities, TvDevice } from '../shared/types';
 
 function on<T>(channel: string, callback: (payload: T) => void): () => void {
@@ -43,6 +43,11 @@ const api = {
   openSimulator: () => ipcRenderer.invoke('server:simulator') as Promise<void>,
   closeSimulator: () => ipcRenderer.invoke('server:simulator-close') as Promise<void>,
   pickMedia: () => ipcRenderer.invoke('media:pick') as Promise<MediaItem[]>,
+  addDroppedMedia: (files: File[]) => {
+    const paths = files.map((file) => webUtils.getPathForFile(file));
+    if (paths.some((file) => !file)) return Promise.reject(new Error('请从 Windows 文件资源管理器拖入本机文件。'));
+    return ipcRenderer.invoke('media:add-paths', paths) as Promise<{ items: MediaItem[]; errors: string[] }>;
+  },
   castMedia: (payload: { deviceId: string; transport: 'dlna' | 'cast'; items: MediaItem[] }) => ipcRenderer.invoke('media:cast', payload),
   mediaControl: (command: 'play' | 'pause' | 'stop' | 'next' | 'previous' | 'seekForward' | 'seekBack') => ipcRenderer.invoke('media:control', command),
   onMedia: (callback: (status: unknown) => void) => on('media:status', callback),

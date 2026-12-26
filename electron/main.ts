@@ -300,7 +300,7 @@ function registerIpc(): void {
   ipcMain.handle('media:pick', async () => {
     const dialogOptions = {
       title: '选择要投放的媒体',
-      properties: ['openFile', 'multiSelections'] as Array<'openFile' | 'multiSelections'>,
+      properties: ['openFile', 'multiSelections', 'showHiddenFiles'] as Array<'openFile' | 'multiSelections' | 'showHiddenFiles'>,
       filters: [{ name: '媒体', extensions: ['mp4', 'm4v', 'mov', 'mkv', 'webm', 'avi', 'jpg', 'jpeg', 'png', 'gif', 'bmp', 'mp3', 'm4a', 'aac', 'wav', 'flac'] }]
     };
     const selected = mainWindow
@@ -314,6 +314,23 @@ function registerIpc(): void {
       else items.push(described);
     }
     return items;
+  });
+  ipcMain.handle('media:add-paths', (_event, paths: unknown) => {
+    if (!Array.isArray(paths) || paths.length > 500 || paths.some((file) => typeof file !== 'string' || !path.isAbsolute(file))) {
+      throw new Error('请拖入本机媒体文件，每次最多添加 500 个文件。');
+    }
+    const items: MediaItem[] = [];
+    const errors: string[] = [];
+    for (const file of new Set<string>(paths)) {
+      try {
+        const described = describeFile(file);
+        if ('error' in described) errors.push(described.error);
+        else items.push(described);
+      } catch {
+        errors.push(`${path.basename(file)} 无法读取，请检查文件是否存在及访问权限。`);
+      }
+    }
+    return { items, errors };
   });
   ipcMain.handle('media:cast', (_event, payload: { deviceId: string; transport: 'dlna' | 'cast'; items: MediaItem[] }) => {
     return mediaController.cast(String(payload.deviceId), payload.transport, payload.items ?? []);
